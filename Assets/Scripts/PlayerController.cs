@@ -193,7 +193,11 @@ public class PlayerController : MonoBehaviour
             return;
 
         if (!isGrounded && hasBeenAirborne)
+        {
             MusicManager.Play(GameSound.Land);
+            if (collision.contactCount > 0)
+                JuiceEffects.Land(collision.GetContact(0).point);
+        }
 
         isGrounded = true;
         hasBeenAirborne = false;

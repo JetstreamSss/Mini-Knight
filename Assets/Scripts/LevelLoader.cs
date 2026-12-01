@@ -51,6 +51,7 @@ public sealed class LevelLoader : MonoBehaviour
             return;
 
         timedOut = true;
+        JuiceEffects.EndHitStop();
         MusicManager.Play(GameSound.Lose);
         MusicManager.SetPaused(true);
         Time.timeScale = 0f;

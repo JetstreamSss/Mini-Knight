@@ -71,6 +71,7 @@ public class PlayerHealth : MonoBehaviour
 
         currentHealth = Mathf.Max(0, currentHealth - damage);
         UpdateHealthText();
+        JuiceEffects.Impact(this, strong: false, flash: currentHealth > 0);
 
         MusicManager.Play(GameSound.Hit);
 
@@ -78,6 +79,7 @@ public class PlayerHealth : MonoBehaviour
 
         if (currentHealth <= 0)
         {
+            JuiceEffects.Death(transform.position);
             StartCoroutine(Respawn());
             return;
         }

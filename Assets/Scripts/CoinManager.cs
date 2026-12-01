@@ -18,6 +18,11 @@ public class CoinManager : MonoBehaviour
 
     public void AddCoin()
     {
+        AddCoin(transform.position);
+    }
+
+    public void AddCoin(Vector3 position)
+    {
         coins++;
         UpdateText();
 
@@ -25,7 +30,7 @@ public class CoinManager : MonoBehaviour
 
         if (victoryManager != null)
         {
-            victoryManager.CheckVictory(coins);
+            victoryManager.CheckVictory(coins, position);
         }
     }
 

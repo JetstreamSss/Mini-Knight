@@ -7,6 +7,7 @@ public class PauseMenu : MonoBehaviour
 
     public void Pause()
     {
+        JuiceEffects.EndHitStop();
         pausePanel.SetActive(true);
         Time.timeScale = 0f;
         MusicManager.SetPaused(true);
@@ -14,6 +15,7 @@ public class PauseMenu : MonoBehaviour
 
     public void Resume()
     {
+        JuiceEffects.EndHitStop();
         pausePanel.SetActive(false);
         Time.timeScale = 1f;
         MusicManager.SetPaused(false);

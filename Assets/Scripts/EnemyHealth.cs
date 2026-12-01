@@ -15,6 +15,7 @@ public class EnemyHealth : MonoBehaviour
 
         health -= damage;
         MusicManager.Play(GameSound.Hit);
+        JuiceEffects.Impact(this, strong: true, flash: health > 0);
         Debug.Log("Враг получил урон! HP: " + health);
 
         if (health <= 0)
@@ -22,6 +23,7 @@ public class EnemyHealth : MonoBehaviour
             Debug.Log("Враг уничтожен: " + gameObject.name);
 
             MusicManager.Play(GameSound.Death);
+            JuiceEffects.Death(transform.position);
 
             Destroy(gameObject);
         }
