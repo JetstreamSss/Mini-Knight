@@ -7,12 +7,14 @@ public class PauseMenu : MonoBehaviour
 
     public void Pause()
     {
+        JuiceEffects.EndHitStop();
         pausePanel.SetActive(true);
         Time.timeScale = 0f;
     }
 
     public void Resume()
     {
+        JuiceEffects.EndHitStop();
         pausePanel.SetActive(false);
         Time.timeScale = 1f;
     }

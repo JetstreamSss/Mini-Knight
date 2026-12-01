@@ -58,7 +58,7 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (isResetting)
+        if (isResetting || Time.timeScale <= 0f)
             return;
 
         if (transform.position.y < fallLimit)
@@ -186,8 +186,17 @@ public class PlayerController : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Ground"))
-            isGrounded = true;
+        if (!collision.gameObject.CompareTag("Ground"))
+            return;
+
+        if (!isGrounded && collision.contactCount > 0)
+        {
+            ContactPoint2D contact = collision.GetContact(0);
+            if (contact.normal.y > 0.5f && Mathf.Abs(collision.relativeVelocity.y) > 1.2f)
+                JuiceEffects.Land(contact.point);
+        }
+
+        isGrounded = true;
     }
 
     private void OnCollisionExit2D(Collision2D collision)

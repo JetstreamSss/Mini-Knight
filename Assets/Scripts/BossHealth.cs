@@ -1,4 +1,5 @@
 
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -20,11 +21,13 @@ public class BossHealth : MonoBehaviour
             return;
 
         currentHealth -= damage;
+        JuiceEffects.Impact(this, strong: true, flash: currentHealth > 0);
         Debug.Log("Босс получил урон! Осталось HP: " + currentHealth);
 
         if (currentHealth <= 0)
         {
             isDead = true;
+            JuiceEffects.Death(transform.position);
             Debug.Log("Босс побеждён!");
 
             string scene = SceneManager.GetActiveScene().name.ToLower();
@@ -33,12 +36,29 @@ public class BossHealth : MonoBehaviour
             if (scene == "level3")
             {
                 Debug.Log("Загружаю WinScene!");
-                Time.timeScale = 1f;
-                SceneManager.LoadScene("WinScene");
+                JuiceEffects.Win(transform.position);
+                JuiceEffects.EndHitStop();
+                if (JuiceEffects.HasEffects)
+                    StartCoroutine(ShowWinBurst());
+                else
+                    LoadWinScene();
                 return;
             }
 
             Destroy(gameObject);
         }
+    }
+
+    private IEnumerator ShowWinBurst()
+    {
+        Time.timeScale = 0f;
+        yield return new WaitForSecondsRealtime(0.65f);
+        LoadWinScene();
+    }
+
+    private void LoadWinScene()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("WinScene");
     }
 }
