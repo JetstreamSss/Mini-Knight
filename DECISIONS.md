@@ -10,3 +10,7 @@
 - 2026-11-24 — The boss fired immediately. Codex added a wind-up and placed the warning at its start, ahead of the attack animation and projectile.
 - 2026-11-25 — The initial Sound Pass targeted main, but Assignment 11 was on a separate branch. Merged against the Assignment 11 branch and reused its settings storage and reset flow.
 - 2026-11-24 — Codex separated the Music slider gain from the pause snapshot gain so pausing can lower and filter music while preserving the player's slider value.
+
+2026-12-02  Moved Juice Pass onto Assignment 12 Sound Pass, keeping its audio cues, level timer, goal data and saved progress.
+2026-12-02  Positioned the FPS counter at the bottom center to leave the level timer clear.
+2026-12-02  Made pause, timeout and victory release hit stop before taking ownership of timeScale. Editor and phone checks are pending.
